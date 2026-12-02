@@ -1,0 +1,54 @@
+# ======================================================================
+# METODO 31 - Rientro dopo lungo ritardo
+# Famiglia: D. Ritardatari
+# ----------------------------------------------------------------------
+# Si giocano gli estratti appena usciti che mancavano da almeno SOGLIA
+# estrazioni.
+# ----------------------------------------------------------------------
+# COME SI USA: scheda Script > "Apri Script..." > scegli questo file.
+# Imposta ruote, colpi e periodo, poi premi Esegui.
+# La RUOTA DI OSSERVAZIONE e' la prima ruota scelta nel programma;
+# si GIOCA su tutte le ruote scelte.
+# ATTENZIONE: e' un metodo della tradizione lottologica, NON dimostrato.
+# Guarda sempre "% atteso a caso" e confrontalo con i metodi di controllo Z.
+# ======================================================================
+
+R = RuoteDefault[0]
+GIOCA = RuoteDefault
+F = Fuori90
+SOLO_AMBO = {1: 0.0, 2: 1.0, 3: 0.0, 4: 0.0}
+AMBO_TERNO = {1: 0.0, 2: 1.0, 3: 1.0, 4: 0.0}
+SOGLIA = 30   # ritardo minimo (in estrazioni) per considerare il rientro
+
+def gioca(i, numeri, poste=None):
+    ImpostaGiocata(1, numeri, GIOCA, poste=poste, colpi=ColpiDefault)
+    Gioca(i)
+
+FINESTRA = 300   # quante estrazioni guardare indietro per misurare il ritardo
+
+def ritardi(i, r):
+    """Ritardo di ogni numero sulla ruota r, contato fino all'estrazione i compresa."""
+    rit = {}
+    for j in range(i, max(-1, i - FINESTRA), -1):
+        for pos in range(1, 6):
+            n = Estratto(j, r, pos)
+            if n > 0 and n not in rit:
+                rit[n] = i - j
+    return rit
+
+def rit_di(rit, n):
+    return rit.get(n, FINESTRA)
+
+for i in range(IndiceInizio, IndiceFine + 1):
+    p1 = Estratto(i, R, 1)
+    if p1 == 0:
+        continue
+    p2 = Estratto(i, R, 2)
+    p3 = Estratto(i, R, 3)
+    p4 = Estratto(i, R, 4)
+    p5 = Estratto(i, R, 5)
+    ests = [p1, p2, p3, p4, p5]
+    rit = ritardi(i - 1, R)
+    num = [n for n in ests if rit_di(rit, n) >= SOGLIA]
+    if num:
+        gioca(i, num)

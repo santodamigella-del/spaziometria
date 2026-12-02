@@ -1,0 +1,34 @@
+# ======================================================================
+# METODO 07 - Verticali del capolista (+10 e -10)
+# Famiglia: A. Derivati del capolista (1° estratto)
+# ----------------------------------------------------------------------
+# Si giocano i numeri sopra e sotto il capolista nella tabella 10x9.
+# ----------------------------------------------------------------------
+# COME SI USA: scheda Script > "Apri Script..." > scegli questo file.
+# Imposta ruote, colpi e periodo, poi premi Esegui.
+# La RUOTA DI OSSERVAZIONE e' la prima ruota scelta nel programma;
+# si GIOCA su tutte le ruote scelte.
+# ATTENZIONE: e' un metodo della tradizione lottologica, NON dimostrato.
+# Guarda sempre "% atteso a caso" e confrontalo con i metodi di controllo Z.
+# ======================================================================
+
+R = RuoteDefault[0]
+GIOCA = RuoteDefault
+F = Fuori90
+SOLO_AMBO = {1: 0.0, 2: 1.0, 3: 0.0, 4: 0.0}
+AMBO_TERNO = {1: 0.0, 2: 1.0, 3: 1.0, 4: 0.0}
+
+def gioca(i, numeri, poste=None):
+    ImpostaGiocata(1, numeri, GIOCA, poste=poste, colpi=ColpiDefault)
+    Gioca(i)
+
+for i in range(IndiceInizio, IndiceFine + 1):
+    p1 = Estratto(i, R, 1)
+    if p1 == 0:
+        continue
+    p2 = Estratto(i, R, 2)
+    p3 = Estratto(i, R, 3)
+    p4 = Estratto(i, R, 4)
+    p5 = Estratto(i, R, 5)
+    ests = [p1, p2, p3, p4, p5]
+    gioca(i, [F(p1 + 10), F(p1 - 10)])

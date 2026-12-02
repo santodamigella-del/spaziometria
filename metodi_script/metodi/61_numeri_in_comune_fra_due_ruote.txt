@@ -1,0 +1,32 @@
+# ======================================================================
+# METODO 61 - Numeri in comune fra due ruote
+# Famiglia: G. Ruote abbinate
+# ----------------------------------------------------------------------
+# Si giocano i numeri usciti nella stessa estrazione sia sulla ruota
+# di osservazione sia su Roma (o Torino).
+# ----------------------------------------------------------------------
+# COME SI USA: scheda Script > "Apri Script..." > scegli questo file.
+# Imposta ruote, colpi e periodo, poi premi Esegui.
+# La RUOTA DI OSSERVAZIONE e' la prima ruota scelta nel programma;
+# si GIOCA su tutte le ruote scelte.
+# ATTENZIONE: e' un metodo della tradizione lottologica, NON dimostrato.
+# Guarda sempre "% atteso a caso" e confrontalo con i metodi di controllo Z.
+# ======================================================================
+
+R = RuoteDefault[0]
+GIOCA = RuoteDefault
+F = Fuori90
+SOLO_AMBO = {1: 0.0, 2: 1.0, 3: 0.0, 4: 0.0}
+AMBO_TERNO = {1: 0.0, 2: 1.0, 3: 1.0, 4: 0.0}
+
+def gioca(i, numeri, poste=None):
+    ImpostaGiocata(1, numeri, GIOCA, poste=poste, colpi=ColpiDefault)
+    Gioca(i)
+
+for i in range(IndiceInizio, IndiceFine + 1):
+    altra = "RM" if R != "RM" else "TO"
+    A = set([Estratto(i, R, k) for k in range(1, 6)])
+    B = set([Estratto(i, altra, k) for k in range(1, 6)])
+    comuni = sorted([n for n in A & B if n > 0])
+    if comuni:
+        gioca(i, comuni)

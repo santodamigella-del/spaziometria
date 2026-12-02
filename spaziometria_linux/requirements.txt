@@ -1,0 +1,5 @@
+# Dipendenze per Spaziometria Linux
+# L'applicazione supporta nativamente sia PyQt6 che PySide6
+PyQt6>=6.5.0
+pytest>=8.0.0
+numpy>=1.24.0

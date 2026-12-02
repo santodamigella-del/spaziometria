@@ -1,0 +1,26 @@
+# ======================================================================
+# METODO Z4 - Controllo a caso: ambo
+# Famiglia: Z. Controlli a caso (termine di paragone)
+# ----------------------------------------------------------------------
+# Due numeri senza significato giocati in ambo.
+# ----------------------------------------------------------------------
+# COME SI USA: scheda Script > "Apri Script..." > scegli questo file.
+# Imposta ruote, colpi e periodo, poi premi Esegui.
+# La RUOTA DI OSSERVAZIONE e' la prima ruota scelta nel programma;
+# si GIOCA su tutte le ruote scelte.
+# ATTENZIONE: e' un metodo della tradizione lottologica, NON dimostrato.
+# Guarda sempre "% atteso a caso" e confrontalo con i metodi di controllo Z.
+# ======================================================================
+
+R = RuoteDefault[0]
+GIOCA = RuoteDefault
+F = Fuori90
+SOLO_AMBO = {1: 0.0, 2: 1.0, 3: 0.0, 4: 0.0}
+AMBO_TERNO = {1: 0.0, 2: 1.0, 3: 1.0, 4: 0.0}
+
+def gioca(i, numeri, poste=None):
+    ImpostaGiocata(1, numeri, GIOCA, poste=poste, colpi=ColpiDefault)
+    Gioca(i)
+
+for i in range(IndiceInizio, IndiceFine + 1):
+    gioca(i, [F(i * 7 + 3), F(i * 11 + 5)], SOLO_AMBO)

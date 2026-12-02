@@ -1,0 +1,30 @@
+# ======================================================================
+# METODO 59 - Differenza fra i capolista di Milano e Napoli
+# Famiglia: G. Ruote abbinate
+# ----------------------------------------------------------------------
+# Si gioca la differenza fra il 1° estratto di Milano e quello di
+# Napoli.
+# ----------------------------------------------------------------------
+# COME SI USA: scheda Script > "Apri Script..." > scegli questo file.
+# Imposta ruote, colpi e periodo, poi premi Esegui.
+# La RUOTA DI OSSERVAZIONE e' la prima ruota scelta nel programma;
+# si GIOCA su tutte le ruote scelte.
+# ATTENZIONE: e' un metodo della tradizione lottologica, NON dimostrato.
+# Guarda sempre "% atteso a caso" e confrontalo con i metodi di controllo Z.
+# ======================================================================
+
+R = RuoteDefault[0]
+GIOCA = RuoteDefault
+F = Fuori90
+SOLO_AMBO = {1: 0.0, 2: 1.0, 3: 0.0, 4: 0.0}
+AMBO_TERNO = {1: 0.0, 2: 1.0, 3: 1.0, 4: 0.0}
+
+def gioca(i, numeri, poste=None):
+    ImpostaGiocata(1, numeri, GIOCA, poste=poste, colpi=ColpiDefault)
+    Gioca(i)
+
+for i in range(IndiceInizio, IndiceFine + 1):
+    a = Estratto(i, "MI", 1)
+    b = Estratto(i, "NA", 1)
+    if a > 0 and b > 0:
+        gioca(i, [F(abs(a - b))])
